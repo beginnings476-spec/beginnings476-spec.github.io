@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KNOW</title>
+<style>
+body{background:#000;color:#fff;font:17px system-ui;max-width:34rem;margin:auto;padding:16px}
+h1,small{color:#d4af37}
+button{font:inherit;background:#d4af37;color:#000;border:0;border-radius:8px;padding:10px 16px}
+a{display:block;color:#fff;border-top:1px solid #4a3d14;padding:12px 0;text-decoration:none}
+</style>
+<h1>★ KNOW</h1>
+<p>You need to KNOW what’s happening</p>
+<button id="bell">🔔 Send me alerts</button>
+<div id="list">Loading…</div>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+const APP_ID="PASTE-YOUR-ONESIGNAL-APP-ID";
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+OneSignalDeferred.push(async O=>{await O.init({appId:APP_ID});
+  document.getElementById("bell").onclick=()=>O.Notifications.requestPermission()});
+const list=document.getElementById("list");
+fetch("news.json",{cache:"no-store"}).then(r=>r.json()).then(items=>{
+  list.textContent=items.length?"":"No news yet.";
+  for(const n of items){const a=document.createElement("a"),s=document.createElement("small");
+    a.textContent=n.title;if(/^https:/.test(n.link))a.href=n.link;
+    s.textContent=" · "+n.source;a.appendChild(s);list.appendChild(a)}
+}).catch(()=>list.textContent="Could not load news. Try again later.");
+</script>
+</html>
